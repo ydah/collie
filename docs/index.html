@@ -1,56 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./playground/">
-  <title>Collie - Redirecting to Playground</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      text-align: center;
-    }
-    .content {
-      max-width: 500px;
-      padding: 2rem;
-    }
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-    p {
-      font-size: 1.2rem;
-      margin-bottom: 2rem;
-      opacity: 0.9;
-    }
-    a {
-      display: inline-block;
-      padding: 1rem 2rem;
-      background: white;
-      color: #667eea;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: transform 0.2s;
-    }
-    a:hover {
-      transform: translateY(-2px);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Collie catches mistakes and formats Lrama-style BNF grammar files before they reach your parser.">
+  <meta name="theme-color" content="#102a35">
+  <meta property="og:title" content="Collie — Lint and format Lrama grammars">
+  <meta property="og:description" content="Catch undefined symbols, recursion trouble, ambiguous precedence, and more in your .y files.">
+  <meta property="og:type" content="website">
+  <title>Collie — Lint and format Lrama grammars</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23102a35' stroke-width='2' stroke-linejoin='round' d='M7 12 4 5l8 4h8l8-4-3 7v10l-5 5h-8l-5-5V12Z'/%3E%3Cpath stroke='%23102a35' stroke-linecap='round' stroke-width='2' d='M11 15h.01M21 15h.01M13 21h6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="content">
-    <h1>🐕 Collie</h1>
-    <p>Linter and formatter for Lrama Style BNF grammar files</p>
-    <p>Redirecting to playground...</p>
-    <a href="./playground/">Go to Playground</a>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="./" aria-label="Collie home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 12 4 5l8 4h8l8-4-3 7v10l-5 5h-8l-5-5V12Z"/>
+          <path d="M11 15h.01M21 15h.01M13 21h6"/>
+        </svg>
+        <span>collie</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Why Collie</a>
+        <a href="https://github.com/ydah/collie/blob/main/docs/TUTORIAL.md">Docs</a>
+        <a class="nav-github" href="https://github.com/ydah/collie">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="status-line"><span aria-hidden="true"></span>Built for Lrama-style BNF</p>
+        <h1>Catch grammar mistakes before your parser does.</h1>
+        <p class="hero-lede">Collie lints and formats <code>.y</code> files, catching undefined symbols, recursion trouble, ambiguous precedence, and the quiet mistakes hiding between productions.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./playground/">Try the playground</a>
+          <a class="button button-secondary" href="https://github.com/ydah/collie#installation">Install Collie</a>
+        </div>
+        <div class="install" aria-label="Install command">
+          <span aria-hidden="true">$</span>
+          <code>gem install collie</code>
+        </div>
+      </div>
+
+      <figure class="diagnostic" aria-label="An example Collie diagnostic for a grammar file">
+        <figcaption>
+          <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>parser.y</span>
+          <span class="check-state">2 issues found</span>
+        </figcaption>
+        <pre><code><span class="line-no">1</span> <span class="syntax-keyword">%token</span> NUMBER PLUS
+<span class="line-no">2</span> <span class="syntax-keyword">%%</span>
+<span class="line-no">3</span>
+<span class="line-no">4</span> expr:
+<span class="line-no">5</span>     NUMBER
+<span class="line-no">6</span>   | expr PLUS <mark>term</mark>
+<span class="line-no">7</span>   ;</code></pre>
+        <div class="diagnostic-output">
+          <p><span class="severity error">error</span><strong>UndefinedSymbol</strong><span>6:15</span></p>
+          <p>Symbol <code>term</code> is not defined as a token or rule.</p>
+          <p><span class="severity warning">warning</span><strong>AmbiguousPrecedence</strong><span>6:10</span></p>
+          <p>Operator <code>PLUS</code> has no precedence declaration.</p>
+        </div>
+      </figure>
+    </section>
+
+    <section class="proof" aria-label="Collie at a glance">
+      <div class="shell proof-grid">
+        <p><strong>20</strong><span>built-in rules</span></p>
+        <p><strong>5</strong><span>configuration profiles</span></p>
+        <p><strong>4</strong><span>report formats</span></p>
+        <p><strong>3.2+</strong><span>Ruby support</span></p>
+      </div>
+    </section>
+
+    <section class="features shell" id="features">
+      <header class="section-heading">
+        <h2>One tool for the grammar before the code.</h2>
+        <p>Use the same rules locally, in your editor workflow, and in CI. Collie keeps the feedback close to the file that caused it.</p>
+      </header>
+
+      <div class="feature-list">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 4 4L20 5M4 6h5M4 21h16"/></svg>
+          <div><h3>Lint what matters</h3><p>Find duplicate tokens, undefined symbols, unreachable rules, circular references, and style drift with focused, configurable checks.</p></div>
+          <code>collie lint grammars/</code>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+          <div><h3>Format without debate</h3><p>Normalize indentation, alternatives, tokens, and blank lines. Check formatting in CI or preview a diff before changing a file.</p></div>
+          <code>collie fmt --diff parser.y</code>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4M9 12l2 2 4-5"/></svg>
+          <div><h3>Report where you work</h3><p>Choose readable terminal output, JSON, GitHub annotations, or SARIF for code scanning—without maintaining separate rule sets.</p></div>
+          <code>collie lint --format sarif parser.y</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="playground-section">
+      <div class="shell playground-grid">
+        <div>
+          <p class="status-line"><span aria-hidden="true"></span>No setup required</p>
+          <h2>Bring a grammar.<br>Leave with a cleaner one.</h2>
+        </div>
+        <div class="playground-copy">
+          <p>Open the browser playground to lint, format, and auto-correct a grammar immediately. Ruby runs locally through WebAssembly, so your source never leaves the browser.</p>
+          <a class="text-link" href="./playground/">Open the browser playground</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta shell">
+      <div>
+        <h2>Your grammar is source code.<br>Treat it like source code.</h2>
+        <p>Install Collie, run it on a <code>.y</code> file, and make parser feedback useful before the build breaks.</p>
+      </div>
+      <a class="button button-primary" href="https://github.com/ydah/collie#quick-start">Get started on GitHub</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="Collie home"><span>collie</span></a>
+      <p>Open source under the MIT License.</p>
+      <div><a href="https://rubygems.org/gems/collie">RubyGems</a><a href="https://github.com/ydah/collie">Source</a></div>
+    </div>
+  </footer>
 </body>
 </html>
