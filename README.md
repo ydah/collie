@@ -2,8 +2,25 @@
 
 A linter and formatter for Lrama Style BNF grammar files (`.y` files).
 
-[![CI](https://github.com/ydah/collie/workflows/CI/badge.svg)](https://github.com/ydah/collie/actions)
-[![Gem Version](https://badge.fury.io/rb/collie.svg)](https://badge.fury.io/rb/collie)
+<p align="center">
+  <a href="https://rubygems.org/gems/collie"><img src="https://img.shields.io/gem/v/collie?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/collie"><img src="https://img.shields.io/gem/dt/collie?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="collie.gemspec"><img src="https://img.shields.io/badge/Ruby-3.2%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.2.0"></a>
+  <a href="https://github.com/ydah/collie/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/collie/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/collie/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/collie/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="https://ydah.github.io/collie/"><img src="https://img.shields.io/badge/website-project-317a66?style=flat-square" alt="Website"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
+  <a href="https://github.com/ydah/collie/issues"><img src="https://img.shields.io/github/issues/ydah/collie?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://github.com/ydah/collie/actions"><img src="https://github.com/ydah/collie/workflows/CI/badge.svg" alt="CI"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#configuration">Configuration</a> · <a href="#development">Development</a> · <a href="#documentation">Documentation</a>
+</p>
 
 Collie checks grammar files for common mistakes, formats them consistently, and supports Lrama-specific syntax such as parameterized rules, named references, and inline rules.
 
